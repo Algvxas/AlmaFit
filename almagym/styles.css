@@ -1,0 +1,148 @@
+/* Telefono */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #fff;
+  color: #222;
+}
+
+/* Testata con logo */
+.testata {
+  padding: 10px 8px;
+}
+
+.testata img {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+}
+
+/* barra rossa */
+.barra {
+  position: relative;
+  background: #d02a28;
+  padding: 10px 15px;
+}
+
+/* Checkbox */
+.apri-menu {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+/* Casella home */
+.tendina {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  background: #fff;
+  border: 1px solid #333;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.tendina::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #333;
+  border-bottom: 2px solid #333;
+  transform: rotate(45deg);
+}
+
+.apri-menu:focus-visible + .tendina {
+  outline: 3px solid #ffd54a;
+}
+
+.apri-menu:checked + .tendina::after {
+  transform: rotate(225deg);
+}
+
+/* Voci del menu */
+.menu {
+  display: none;
+  list-style: none;
+  position: absolute;
+  top: calc(100% - 10px);
+  left: 15px;
+  right: 15px;
+  background: #fff;
+  border: 1px solid #333;
+  z-index: 10;
+}
+
+.apri-menu:checked ~ .menu {
+  display: block;
+}
+
+.menu .attivo {
+  display: none;
+}
+
+.menu a {
+  display: block;
+  padding: 10px 12px;
+  color: #222;
+  text-decoration: none;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  background: #f2f2f2;
+}
+
+/* PC */
+@media (min-width: 768px) {
+  .testata {
+    padding: 8px 15px;
+  }
+
+  .testata img {
+    max-width: 950px;
+  }
+
+  .barra {
+    min-height: 72px;
+    padding: 0 15px;
+  }
+
+  .apri-menu,
+  .tendina {
+    display: none;
+  }
+
+  .menu,
+  .apri-menu:checked ~ .menu {
+    display: flex;
+    justify-content: space-between;
+    position: static;
+    max-width: 1100px;
+    background: transparent;
+    border: 0;
+  }
+
+  .menu .attivo {
+    display: block;
+  }
+
+  .menu a {
+    padding: 8px 12px;
+    color: #fff;
+    font-size: 1.15rem;
+  }
+
+  .menu a:hover,
+  .menu a:focus-visible {
+    background: #a91f1d;
+  }
+}
